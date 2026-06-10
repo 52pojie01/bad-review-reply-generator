@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "review-reply-generator"
+version = "1.0.0"
+description = "AI差评回复客服神器"
+requires-python = ">=3.10"
+dependencies = ["click>=8.0.0"]
+
+[project.scripts]
+review = "review_reply.cli:cli"

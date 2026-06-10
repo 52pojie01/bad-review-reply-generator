@@ -1,0 +1,42 @@
+[
+  {
+    "text": "菜太难吃了，又咸又油，跟猪食一样！再也不来了！",
+    "expected_category": "菜品",
+    "expected_sentiment": "high"
+  },
+  {
+    "text": "服务态度太差了，叫了三次没人理，服务员还翻白眼",
+    "expected_category": "服务",
+    "expected_sentiment": "high"
+  },
+  {
+    "text": "等了一个半小时外卖才到，都凉透了，包装也破了，汤洒了一袋子",
+    "expected_category": "配送",
+    "expected_sentiment": "medium"
+  },
+  {
+    "text": "环境太差了，桌子油腻腻的，地上全是垃圾，还有苍蝇飞来飞去",
+    "expected_category": "环境",
+    "expected_sentiment": "high"
+  },
+  {
+    "text": "一般般吧，味道还行，就是量有点少，性价比不高",
+    "expected_category": "菜品",
+    "expected_sentiment": "low"
+  },
+  {
+    "text": "食物中毒了！吃完就拉肚子，太恶心了！要投诉！",
+    "expected_category": "菜品",
+    "expected_sentiment": "very_high"
+  },
+  {
+    "text": "口味偏淡了些，其他都还好，环境不错",
+    "expected_category": "菜品",
+    "expected_sentiment": "low"
+  },
+  {
+    "text": "配送小哥态度很好，就是菜不太新鲜，肉有点味道",
+    "expected_category": "菜品",
+    "expected_sentiment": "medium"
+  }
+]

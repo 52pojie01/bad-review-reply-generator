@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI差评回复客服神器</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe0b2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+        header {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+        header h1 {
+            font-size: 2em;
+            background: linear-gradient(135deg, #ff6b00, #ff9800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        header p { color: #888; margin-top: 8px; font-size: 0.95em; }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.1);
+        }
+        .card h2 {
+            font-size: 1.1em;
+            color: #ff6b00;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 2px solid #ffe0b2;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            resize: vertical;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        textarea:focus { outline: none; border-color: #ff9800; }
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        select, button {
+            padding: 10px 18px;
+            border: 2px solid #ffe0b2;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        select:focus { outline: none; border-color: #ff9800; }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b00, #ff9800);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            padding: 12px 32px;
+            font-size: 15px;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        .slider-group input[type="range"] {
+            width: 100px;
+            accent-color: #ff9800;
+        }
+        .analysis-result {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .stat-card {
+            background: #fff8f0;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-card .label { font-size: 0.85em; color: #999; margin-bottom: 6px; }
+        .stat-card .value { font-size: 1.3em; font-weight: 700; color: #ff6b00; }
+        .keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .keyword {
+            background: #fff3e0;
+            color: #e65100;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        .replies-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        @media (min-width: 768px) {
+            .replies-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .reply-card {
+            background: #fff;
+            border: 2px solid #ffe0b2;
+            border-radius: 14px;
+            padding: 18px;
+            position: relative;
+        }
+        .reply-card h3 {
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .reply-card.sincere h3 { color: #e65100; }
+        .reply-card.professional h3 { color: #1565c0; }
+        .reply-card.humorous h3 { color: #2e7d32; }
+        .reply-text {
+            font-size: 0.9em;
+            line-height: 1.7;
+            color: #555;
+            min-height: 80px;
+        }
+        .reply-meta {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .char-count { font-size: 0.8em; color: #aaa; }
+        .btn-copy {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ffcc80;
+            padding: 6px 14px;
+            font-size: 0.8em;
+            border-radius: 8px;
+        }
+        .btn-copy:hover { background: #ffe0b2; }
+        .btn-copy.copied { background: #c8e6c9; color: #2e7d32; border-color: #a5d6a7; }
+        .hidden { display: none; }
+        .loading { text-align: center; padding: 30px; color: #999; }
+        .spinner {
+            display: inline-block;
+            width: 24px; height: 24px;
+            border: 3px solid #ffe0b2;
+            border-top-color: #ff9800;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .batch-item {
+            border-left: 4px solid #ff9800;
+            padding-left: 16px;
+            margin-bottom: 24px;
+        }
+        .batch-review { color: #666; font-style: italic; margin-bottom: 12px; }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #bbb;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ AI差评回复客服神器</h1>
+            <p>粘贴差评 → 分析情绪和诉求 → 一键生成3种风格回复</p>
+        </header>
+
+        <!-- 输入区域 -->
+        <div class="card">
+            <h2>📝 输入差评</h2>
+            <textarea id="reviewInput" placeholder="在此粘贴差评内容...&#10;支持多条差评，每行一条，批量处理"></textarea>
+            <div class="controls">
+                <select id="platformSelect">
+                    <option value="通用">🌐 通用</option>
+                    <option value="美团">🟡 美团</option>
+                    <option value="淘宝">🟠 淘宝</option>
+                    <option value="大众点评">🔴 大众点评</option>
+                </select>
+                <div class="slider-group">
+                    字数：<input type="range" id="lengthSlider" min="80" max="300" value="150">
+                    <span id="lengthValue">150</span>字
+                </div>
+                <button class="btn-primary" id="generateBtn" onclick="generateReplies()">
+                    ⚡ 生成回复
+                </button>
+            </div>
+        </div>
+
+        <!-- 分析结果 -->
+        <div class="card hidden" id="analysisCard">
+            <h2>📊 差评分析</h2>
+            <div class="analysis-result">
+                <div class="stat-card">
+                    <div class="label">情绪强度</div>
+                    <div class="value" id="sentimentScore">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">情绪状态</div>
+                    <div class="value" id="sentimentLabel">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">核心诉求</div>
+                    <div class="value" id="categoryValue">-</div>
+                </div>
+            </div>
+            <div style="margin-top: 16px;">
+                <div class="label" style="color: #999; font-size: 0.85em;">关键词</div>
+                <div class="keywords" id="keywordsList"></div>
+            </div>
+        </div>
+
+        <!-- 回复结果 -->
+        <div class="card hidden" id="repliesCard">
+            <h2>💬 生成回复</h2>
+            <div id="repliesContainer"></div>
+        </div>
+
+        <!-- 批量结果 -->
+        <div class="card hidden" id="batchCard">
+            <h2>📋 批量处理结果</h2>
+            <div id="batchContainer"></div>
+        </div>
+
+        <footer>
+            AI差评回复客服神器 · 让每条差评都变成好评的机会
+        </footer>
+    </div>
+
+    <script>
+        // 字数滑块实时更新
+        const lengthSlider = document.getElementById('lengthSlider');
+        const lengthValue = document.getElementById('lengthValue');
+        lengthSlider.addEventListener('input', () => {
+            lengthValue.textContent = lengthSlider.value;
+        });
+
+        async function generateReplies() {
+            const text = document.getElementById('reviewInput').value.trim();
+            if (!text) { alert('请输入差评内容'); return; }
+
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ 分析中...';
+
+            const platform = document.getElementById('platformSelect').value;
+            const maxLength = parseInt(lengthSlider.value);
+            const minLength = Math.max(80, maxLength - 80);
+
+            // 判断是否批量（多行）
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+            try {
+                if (lines.length > 1) {
+                    await handleBatch(lines, platform, minLength, maxLength);
+                } else {
+                    await handleSingle(text, platform, minLength, maxLength);
+                }
+            } catch (e) {
+                alert('请求失败: ' + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '⚡ 生成回复';
+            }
+        }
+
+        async function handleSingle(text, platform, minLength, maxLength) {
+            document.getElementById('batchCard').classList.add('hidden');
+
+            const resp = await fetch('/api/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text, platform, min_length: minLength, max_length: maxLength }),
+            });
+            const data = await resp.json();
+            if (!data.success) throw new Error(data.error);
+
+            showAnalysis(data.data.analysis);
+            showReplies(data.data.replies);
+        }
+
+        async function handleBatch(lines, platform, minLength, maxLength) {
+            document.getElementById('analysisCard').classList.add('hidden');
+            document.getElementById('repliesCard').classList.add('hidden');
+
+            const resp = await fetch('/api/batch', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reviews: lines, platform, min_length: minLength, max_length: maxLength }),
+            });
+            const data = await resp.json();
+            if (!data.success) throw new Error(data.error);
+
+            showBatchResults(data.data);
+        }
+
+        function showAnalysis(analysis) {
+            document.getElementById('analysisCard').classList.remove('hidden');
+            document.getElementById('sentimentScore').textContent = analysis.sentiment_score + '/10';
+            document.getElementById('sentimentLabel').textContent = analysis.sentiment_label;
+            document.getElementById('categoryValue').textContent = analysis.category;
+
+            const keywordsList = document.getElementById('keywordsList');
+            keywordsList.innerHTML = analysis.keywords.map(k => `<span class="keyword">${k}</span>`).join('');
+        }
+
+        function showReplies(replies) {
+            document.getElementById('repliesCard').classList.remove('hidden');
+            const container = document.getElementById('repliesContainer');
+
+            const styles = [
+                { key: 'sincere', label: '诚恳型', icon: '🙏', cls: 'sincere' },
+                { key: 'professional', label: '专业型', icon: '👔', cls: 'professional' },
+                { key: 'humorous', label: '幽默化解型', icon: '😄', cls: 'humorous' },
+            ];
+
+            container.innerHTML = `<div class="replies-grid">
+                ${styles.map(s => `
+                    <div class="reply-card ${s.cls}">
+                        <h3>${s.icon} ${s.label}</h3>
+                        <div class="reply-text">${replies[s.key]}</div>
+                        <div class="reply-meta">
+                            <span class="char-count">${replies[s.key].length}字</span>
+                            <button class="btn-copy" onclick="copyReply(this, '${s.key}')">📋 复制</button>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>`;
+        }
+
+        function showBatchResults(items) {
+            document.getElementById('batchCard').classList.remove('hidden');
+            const container = document.getElementById('batchContainer');
+
+            const styles = [
+                { key: 'sincere', label: '诚恳型', icon: '🙏' },
+                { key: 'professional', label: '专业型', icon: '👔' },
+                { key: 'humorous', label: '幽默化解型', icon: '😄' },
+            ];
+
+            container.innerHTML = items.map((item, i) => `
+                <div class="batch-item">
+                    <div class="batch-review">"${item.analysis.text}"</div>
+                    <div class="analysis-result" style="margin-bottom: 12px;">
+                        <div class="stat-card">
+                            <div class="label">情绪</div>
+                            <div class="value" style="font-size:1em;">${item.analysis.sentiment_score}/10</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">诉求</div>
+                            <div class="value" style="font-size:1em;">${item.analysis.category}</div>
+                        </div>
+                    </div>
+                    <div class="replies-grid">
+                        ${styles.map(s => `
+                            <div class="reply-card ${s.key}">
+                                <h3>${s.icon} ${s.label}</h3>
+                                <div class="reply-text">${item.replies[s.key]}</div>
+                                <div class="reply-meta">
+                                    <span class="char-count">${item.replies[s.key].length}字</span>
+                                    <button class="btn-copy" onclick="copyReply(this, '${s.key}')">📋 复制</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function copyReply(btn, styleKey) {
+            const text = btn.closest('.reply-card').querySelector('.reply-text').textContent;
+            try {
+                await navigator.clipboard.writeText(text);
+                btn.textContent = '✅ 已复制';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 复制';
+                    btn.classList.remove('copied');
+                }, 2000);
+            } catch (e) {
+                // fallback
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                btn.textContent = '✅ 已复制';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 复制';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }
+        }
+
+        // 快捷键支持
+        document.getElementById('reviewInput').addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                generateReplies();
+            }
+        });
+    </script>
+</body>
+</html>

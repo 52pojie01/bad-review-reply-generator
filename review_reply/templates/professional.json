@@ -1,0 +1,27 @@
+[
+  {
+    "id": "professional_1",
+    "template": "感谢您抽出时间给我们反馈，这对我们非常重要。{explanation}。针对您提到的问题，{solution}。我们非常重视每一位顾客的体验，{invitation}。",
+    "placeholders": ["explanation", "solution", "invitation"]
+  },
+  {
+    "id": "professional_2",
+    "template": "尊敬的顾客，感谢您的宝贵意见。{explanation}。我们已经采取了以下改进措施：{solution}。{invitation}，您的满意是我们最大的追求。",
+    "placeholders": ["explanation", "solution", "invitation"]
+  },
+  {
+    "id": "professional_3",
+    "template": "您好，感谢您的反馈，我们会认真对待每一条建议。{explanation}。关于您遇到的情况，{solution}。{invitation}，期待为您带来更好的体验。",
+    "placeholders": ["explanation", "solution", "invitation"]
+  },
+  {
+    "id": "professional_4",
+    "template": "感谢您的坦诚评价，这是帮助我们进步的动力。{explanation}。针对此次问题，{solution}。{invitation}，我们会用实际行动证明我们的改进。",
+    "placeholders": ["explanation", "solution", "invitation"]
+  },
+  {
+    "id": "professional_5",
+    "template": "尊敬的顾客，非常感谢您的反馈。{explanation}。我们已将您的建议纳入改进计划，{solution}。{invitation}，您的支持是我们前进的动力。",
+    "placeholders": ["explanation", "solution", "invitation"]
+  }
+]

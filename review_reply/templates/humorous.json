@@ -1,0 +1,27 @@
+[
+  {
+    "id": "humorous_1",
+    "template": "哈哈，看来我们的{self_mock}确实让您不开心了！不过您放心，{resolve}。下次来保证让您{promise}，不然我{punishment}！😄",
+    "placeholders": ["self_mock", "resolve", "promise", "punishment"]
+  },
+  {
+    "id": "humorous_2",
+    "template": "哎呀，被您抓住了！{self_mock}这事儿确实是我们疏忽了。{resolve}，下次来给您{promise}，说到做到！💪",
+    "placeholders": ["self_mock", "resolve", "promise"]
+  },
+  {
+    "id": "humorous_3",
+    "template": "完了完了，我们的{self_mock}终于翻车了！😭 说真的，{resolve}。下次来保证{promise}，不灵您来找我！",
+    "placeholders": ["self_mock", "resolve", "promise"]
+  },
+  {
+    "id": "humorous_4",
+    "template": "咳咳，这波操作确实有点迷...{self_mock}这事是我们不对。{resolve}，下次来一定{promise}，我们说到做到！🤝",
+    "placeholders": ["self_mock", "resolve", "promise"]
+  },
+  {
+    "id": "humorous_5",
+    "template": "被您这么一说，我们的{self_mock}都快无地自容了！不过别担心，{resolve}。下次来保准{promise}，欢迎来验收！✨",
+    "placeholders": ["self_mock", "resolve", "promise"]
+  }
+]

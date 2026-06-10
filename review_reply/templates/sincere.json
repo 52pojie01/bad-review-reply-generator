@@ -1,0 +1,27 @@
+[
+  {
+    "id": "sincere_1",
+    "template": "非常抱歉给您带来了不好的体验！{acknowledge} 我们已经认真听取了您的反馈，{action}。为了弥补这次的遗憾，{compensation}。期待您的再次光临，我们一定让您满意！",
+    "placeholders": ["acknowledge", "action", "compensation"]
+  },
+  {
+    "id": "sincere_2",
+    "template": "看到您的评价我们非常心痛，{acknowledge}。您的每一条建议我们都记在心里，{action}。{compensation}，希望能给您一个满意的交代。",
+    "placeholders": ["acknowledge", "action", "compensation"]
+  },
+  {
+    "id": "sincere_3",
+    "template": "亲，真的非常抱歉！{acknowledge} 对于这次的失误我们深感自责，{action}。{compensation}，希望您能给我们一次改正的机会！",
+    "placeholders": ["acknowledge", "action", "compensation"]
+  },
+  {
+    "id": "sincere_4",
+    "template": "您的评价让我们深刻反思，{acknowledge}。我们已经第一时间进行了整改，{action}。{compensation}，诚挚期待您再次体验！",
+    "placeholders": ["acknowledge", "action", "compensation"]
+  },
+  {
+    "id": "sincere_5",
+    "template": "真的很对不起！{acknowledge} 我们老板看到您的反馈非常重视，{action}。{compensation}，请您再给我们一次机会证明自己！",
+    "placeholders": ["acknowledge", "action", "compensation"]
+  }
+]
